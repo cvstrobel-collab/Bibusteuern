@@ -190,7 +190,7 @@ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
 /* ============ VORWORT & IMPRESSUM ============ */
 const PAYPAL_URL=''; /* z. B. https://www.paypal.me/IhrName – leer = kein Button */
-const KONTAKT_EMAIL='Christian.strobel@gmx.eu'; /* E-Mail-Adresse für das Impressum eintragen */
+const KONTAKT_EMAIL='kontakt@bibu-lernen.de'; /* E-Mail-Adresse für das Impressum eintragen */
 function vVorwort(){
   $('#view').innerHTML=`<div class="card"><h2>Vorwort</h2>
   <p>Diese Lern-App begleitet die Vorbereitung auf den Geprüften Bilanzbuchhalter im Fach Steuerrecht. Sie umfasst die Steuerarten Einkommensteuer, Körperschaftsteuer, Umsatzsteuer, Gewerbesteuer und Internationales Steuerrecht sowie die Abgabenordnung. Wählen Sie oben die Steuerart und das Kapitel. Zu jedem Kapitel gibt es Lerntexte, Quizfragen, Rechenaufgaben, Karteikarten und einen Prüfungsmodus. Dazu kommen kommentierte Gesetzestexte mit Lernmodus (EStG, KStG, UStG, GewStG, AO, AStG) und alle weiteren Paragrafen dieser Gesetze im vollständigen Wortlaut. Verweise auf Paragrafen im Text zeigen den Gesetzestext, wenn Sie mit der Maus darüberfahren oder sie antippen.</p>
@@ -540,7 +540,7 @@ function vFort(){
 }
 
 /* ============ VOLLVERSION / FREISCHALTUNG ============ */
-const LOCKED=new Set([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 302, 303, 304, 402, 403, 404, 502, 503, 504, 505, 506, 507, 508, 509, 510]);const FREEQ=5;const PVER='9837f9ac';
+const LOCKED=new Set([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 302, 303, 304, 402, 403, 404, 502, 503, 504, 505, 506, 507, 508, 509, 510]);const FREEQ=5;const PVER='399f46d4';
 const BUY_URL='https://www.checkout-ds24.com/product/801302'; /* Kauflink (z. B. Digistore24) hier eintragen; leer = kein Button */
 let PREMIUM=false;
 const isLocked=n=>!PREMIUM&&LOCKED.has(n);
