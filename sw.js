@@ -1,4 +1,4 @@
-const VERSION='2026.12.25-0c7d30';
+const VERSION='2026.12.25-fd1901';
 const CACHE='stlw-bsk-'+VERSION;
 const FILES=['./','./index.html','./app.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>fetch(new Request(f,{cache:'reload'})).then(r=>{if(!r.ok)throw 0;return c.put(f,r)})))))});

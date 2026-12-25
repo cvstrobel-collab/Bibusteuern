@@ -540,8 +540,8 @@ function vFort(){
 }
 
 /* ============ VOLLVERSION / FREISCHALTUNG ============ */
-const LOCKED=new Set([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 302, 303, 304, 402, 403, 404, 502, 503, 504, 505, 506, 507, 508, 509, 510]);const FREEQ=5;const PVER='0c6aee4f';
-const BUY_URL=''; /* Kauflink (z. B. Digistore24) hier eintragen; leer = kein Button */
+const LOCKED=new Set([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 302, 303, 304, 402, 403, 404, 502, 503, 504, 505, 506, 507, 508, 509, 510]);const FREEQ=5;const PVER='9837f9ac';
+const BUY_URL='https://www.checkout-ds24.com/product/801302'; /* Kauflink (z. B. Digistore24) hier eintragen; leer = kein Button */
 let PREMIUM=false;
 const isLocked=n=>!PREMIUM&&LOCKED.has(n);
 const b64d=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
