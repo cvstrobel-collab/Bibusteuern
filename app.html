@@ -540,7 +540,7 @@ function vFort(){
 }
 
 /* ============ VOLLVERSION / FREISCHALTUNG ============ */
-const LOCKED=new Set([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 302, 303, 304, 402, 403, 404, 502, 503, 504, 505, 506, 507, 508, 509, 510]);const FREEQ=5;const PVER='3051f112';
+const LOCKED=new Set([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 302, 303, 304, 402, 403, 404, 502, 503, 504, 505, 506, 507, 508, 509, 510]);const FREEQ=5;const PVER='0c6aee4f';
 const BUY_URL=''; /* Kauflink (z. B. Digistore24) hier eintragen; leer = kein Button */
 let PREMIUM=false;
 const isLocked=n=>!PREMIUM&&LOCKED.has(n);
@@ -570,15 +570,23 @@ async function unlockWithCode(raw){
     K=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(e.iv)},kk,b64d(e.w)));break}catch(err){}}
   if(!K)throw new Error('unknown');
   await unlockWithKey(K);
-  try{localStorage.setItem('stlw-bsk-prem',btoa(String.fromCharCode.apply(null,K)))}catch(err){}
+  try{localStorage.setItem('stlw-bsk-prem',btoa(String.fromCharCode.apply(null,K)));localStorage.setItem('stlw-bsk-prem-id',code.slice(0,4))}catch(err){}
+  showLic();
 }
+const licId=()=>{try{return localStorage.getItem('stlw-bsk-prem-id')||''}catch(err){return ''}};
+const licTxt=id=>`Lizenziert für Zugangscode ${id}-••••-••••. Persönliche Lizenz, die Weitergabe ist nicht gestattet.`;
+function showLic(){
+  const id=licId();if(!PREMIUM||!id)return;
+  let el=document.getElementById('lic');
+  if(!el){el=document.createElement('p');el.id='lic';el.className='small muted';el.style.cssText='text-align:center;margin:18px 16px 28px;font-size:.8rem';$('#view').after(el)}
+  el.textContent=licTxt(id)}
 function vLock(what){
   $('#view').innerHTML=`<div class="card"><h2>🔒 ${what}</h2><p>Dieser Bereich gehört zur <b>Vollversion</b>. In der Gratis-Version sind das erste Kapitel jeder Steuerart komplett und ${FREEQ} Probefragen je weiterem Kapitel enthalten.</p><div class="row"><button class="btn" data-t="premium">Vollversion freischalten</button></div></div>`;
 }
 function vPremium(){
   if(PREMIUM){
-    $('#view').innerHTML=`<div class="card"><h2>Vollversion aktiv ✓</h2><p>Alle Kapitel, Karteikarten und Abschlussfragen sind freigeschaltet. Die Inhalte liegen auf diesem Gerät und funktionieren auch offline.</p><button class="btn ghost" id="pr-off">Freischaltung von diesem Gerät entfernen</button></div>`;
-    $('#pr-off').onclick=async()=>{if(!confirm('Freischaltung auf diesem Gerät wirklich entfernen?'))return;try{localStorage.removeItem('stlw-bsk-prem');await caches.delete('stlw-prem')}catch(err){}location.reload()};return}
+    $('#view').innerHTML=`<div class="card"><h2>Vollversion aktiv ✓</h2><p>Alle Kapitel, Karteikarten und Abschlussfragen sind freigeschaltet. Die Inhalte liegen auf diesem Gerät und funktionieren auch offline.</p>${licId()?`<p class="small muted">${licTxt(licId())}</p>`:''}<button class="btn ghost" id="pr-off">Freischaltung von diesem Gerät entfernen</button></div>`;
+    $('#pr-off').onclick=async()=>{if(!confirm('Freischaltung auf diesem Gerät wirklich entfernen?'))return;try{localStorage.removeItem('stlw-bsk-prem');localStorage.removeItem('stlw-bsk-prem-id');await caches.delete('stlw-prem')}catch(err){}location.reload()};return}
   $('#view').innerHTML=`<div class="card"><h2>Vollversion freischalten</h2>
    <p><b>Gratis:</b> erstes Kapitel jeder Steuerart komplett, dazu ${FREEQ} Probefragen je weiterem Kapitel, außerdem die Gesetzestexte.</p>
    <p><b>Vollversion:</b> alle ${LOCKED.size+6} Kapitel mit Lernstoff, Quiz und Karteikarten sowie die Abschlussfragen aller Steuerarten.</p>
@@ -599,7 +607,7 @@ function premGate(){
   return false;
 }
 {const _q=vQuiz;vQuiz=function(){_q();if(!PREMIUM&&LOCKED.has(S.chap)&&!S.quiz)$('#view').insertAdjacentHTML('afterbegin',`<div class="card"><p class="small muted" style="margin:0">🔒 Gratis-Version: ${FREEQ} Probefragen. Lernstoff, Karteikarten und alle Fragen dieses Kapitels gehören zur Vollversion.</p></div>`)}}
-(async()=>{try{const s=localStorage.getItem('stlw-bsk-prem');if(s){await unlockWithKey(b64d(s));go()}}catch(err){}})();
+(async()=>{try{const s=localStorage.getItem('stlw-bsk-prem');if(s){await unlockWithKey(b64d(s));showLic();go()}}catch(err){}})();
 
 go();
 
